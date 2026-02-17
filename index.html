@@ -602,7 +602,7 @@
             font-size: 3rem;
             text-align: center;
             color: var(--primary);
-            margin-bottom: 50px;
+            margin-bottom: 30px;
         }
 
         .photo-container {
@@ -633,8 +633,40 @@
             box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4);
         }
 
-        .photo-frame img,
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Thumbnail de video con overlay de play */
+        .video-frame {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .video-frame::before {
+            content: '▶';
+            position: absolute;
+            font-size: 3rem;
+            color: white;
+            z-index: 2;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
         .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-thumbnail {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -652,7 +684,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.95);
             padding: 20px;
         }
 
@@ -661,8 +693,8 @@
             padding: 20px;
             border-radius: 14px;
             position: relative;
-            max-width: 90vw;
-            max-height: 90vh;
+            max-width: 95vw;
+            max-height: 95vh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -671,13 +703,26 @@
 
         .modal-media {
             max-width: 100%;
-            max-height: 70vh;
+            max-height: 75vh;
             width: auto;
             height: auto;
             border-radius: 8px;
             margin-bottom: 15px;
             object-fit: contain;
             display: block;
+        }
+
+        /* Estilos específicos para video en modal */
+        .modal-media.video-player {
+            width: 100%;
+            max-width: 90vw;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .modal-media.video-player {
+                max-height: 60vh;
+            }
         }
 
         .modal-description {
@@ -1137,9 +1182,8 @@
     <nav>
         <button onclick="showSection('hero')" class="active">Inicio</button>
         <button onclick="showSection('time-counter')">Nuestro Tiempo</button>
-        <button onclick="showSection('album')">OCULTOOO</button>
+        <button onclick="showSection('album')">Storytime 📸</button>
         <button onclick="showSection('surprise')">Carta 💜</button>
-        <!--<button onclick="showSection('message')">Mi Carta</button> -->
     </nav>
 
     <!-- Sección Inicio (Hero) -->
@@ -1196,7 +1240,8 @@
                         <span class="time-bold" id="meetSeconds">00</span> segundos
                     </p>
                     <hr class="time-divider" />
-                    <p class="time-date">Desde aquel <strong>3 de febrero de 2026 en donde te mande el primer mensaje</strong> 💜</p>
+                    <p class="time-date">Desde aquel <strong>3 de febrero de 2026 en donde te mande el primer
+                            mensaje</strong> 💜</p>
                 </div>
 
                 <!-- Contador desde que somos novios -->
@@ -1217,28 +1262,22 @@
         </div>
     </section>
 
-    <!-- Álbum de fotos -->
+    <!-- Álbum de fotos y videos (Storytime) -->
     <section id="album" class="album" data-bg="stars">
-        <h2>📸 Funcion Oculta, la descubriras pronto 📸</h2>
-        <div class="centrado"> estará bloqueado hasta que nos veamos por primera vez mi amor</div>
+        <h2>📸 Storytime de lo que hace tu niño para ti 📸</h2>
+        <div class="centrado"> Aqui subire todoooos los detalles que te tenga preparados para ti mi amor, cada cosa que
+            te haga o te de, aca veras como fue todo el proceso 💜🐘</div>
         <div class="photo-container">
-            <!-- FOTOS CON DESCRIPCIONES -->
-            <div class="photo-frame" onclick="openModal('img','OCULTO.png', 'JEJEJE 💕')">
-                <img src="OCULTO.png" alt="JEJEJE">
+            
+            <!-- VIDEO 1: Buscando la rosa -->
+            <div class="video-frame" onclick="openModal('video','video1.mp4', '🔍 Buscando la rosa perfecta para ti')">
+                <video class="video-thumbnail" muted>
+                    <source src="video1.mp4" type="video/mp4">
+                </video>
             </div>
-            <!--<div class="photo-frame" onclick="openModal('img','multimedia/2.jpeg', 'Ese momento mágico juntos ✨')">
-        <img src="multimedia/2.jpeg" alt="Momentos">
-      </div>
-      <div class="photo-frame" onclick="openModal('img','multimedia/3.jpeg', 'Risas y felicidad compartida 😊')">
-        <img src="multimedia/3.jpeg" alt="Momentos">
-      </div>
-      <div class="photo-frame" onclick="openModal('img','multimedia/4.jpeg', 'Momentos que nunca olvidaré 💖')">
-        <img src="multimedia/4.jpeg" alt="Momentos">
-      </div>
-      <div class="photo-frame" onclick="openModal('img','multimedia/5.jpeg', 'Creando recuerdos hermosos 🌟')">
-        <img src="multimedia/5.jpeg" alt="Momentos">
-      </div>-->
 
+            
+            
         </div>
 
         <!-- Modal mejorado -->
@@ -1249,43 +1288,7 @@
         </div>
     </section>
 
-    <!-- Mensaje especial -->
-    <section id="message" class="message" data-bg="stars">
-        <div class="message-card">
-            <h2>Mi Carta de Amor 💌</h2>
-            <div class="quote">
-                "Hoy despierto con el corazón lleno de alegría, celebrando estos 3 meses de novios junto a la mujer que
-                más amo"
-            </div>
-            <div class="letter">
-                Para algunos, el tiempo que llevamos conociéndonos puede sonar poco... pero para mí cada momento ha sido
-                especial,
-                lleno de risas, aprendizaje y conexión a tu lado. El tiempo deja de importar cuando cada instante
-                contigo se siente único y real.
-                <br><br>
-                Gracias, mi cachetoncita, por permitirme conocerte paso a paso.
-                Gracias por compartir tus días conmigo, por ser tan auténtica, por tu paciencia,
-                por darme la oportunidad de estar presente en tu vida. Gracias por ser tú.
-                <br><br>
-                Tu risa me alegra el día, tu forma de ser me cautiva,
-                y cada detalle tuyo me enamora más de lo que alguna vez imaginé.
-                No necesito que cambies nada, porque eres perfecta tal como eres,
-                con todo lo que te hace única y especial.
-                <br><br>
-                Aunque a veces la distancia pueda ser difícil,
-                mi cariño por ti hace que todo valga la pena.
-                Sé que poco a poco, pasito a pasito, estamos construyendo algo hermoso y real. 🐘💜
-                <br><br>
-                Este es solo el comienzo de la historia que quiero escribir contigo.
-                Te prometo esforzarme cada día por hacerte la mujer más feliz del mundo,
-                porque tú ya me has convertido en el hombre más afortunado.
-                <br><br>
-                <strong style="color: var(--primary); font-size: 1.5rem;">Te amo con todo lo que soy, infinitamente, mi
-                    vida
-                    💕</strong>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- Sección Carta -->
     <section id="surprise" class="surprise" data-bg="stars">
@@ -1389,7 +1392,7 @@
                     <p style="margin-bottom: 25px;">
                         Quiero ser tu niño consentido y que tú seas mi niña consentida.
                         Quiero que cuando tengas miedo de fallar, recuerdes que no estás sola.
-                        Quiero que nuestro “lugar sagrado” no sea solo un sueño bonito,
+                        Quiero que nuestro "lugar sagrado" no sea solo un sueño bonito,
                         sino un proyecto que construyamos paso a paso.
                     </p>
 
@@ -1447,9 +1450,7 @@
     </div>
 
     <audio id="audioPlayer" loop>
-        <source
-            src="viernes13.mp3"
-            type="audio/mp3">
+        <source src="viernes13.mp3" type="audio/mp3">
     </audio>
 
     <script>
@@ -1658,7 +1659,7 @@
             event.target.classList.add('active');
         }
 
-        // Modal para fotos/videos mejorado con descripción
+        // Modal mejorado para fotos y videos
         function openModal(type, src, description = '') {
             const modalBg = document.getElementById('modal-bg');
             const modalContent = document.querySelector('.modal-content');
@@ -1677,7 +1678,9 @@
                 el.src = src;
                 el.controls = true;
                 el.autoplay = true;
-                el.className = 'modal-media';
+                el.className = 'modal-media video-player';
+                el.style.maxWidth = '90vw';
+                el.style.maxHeight = '75vh';
             }
 
             modalContent.appendChild(el);
@@ -1694,16 +1697,27 @@
         }
 
         function closeModal() {
-            document.getElementById('modal-bg').style.display = 'none';
+            const modalBg = document.getElementById('modal-bg');
+            modalBg.style.display = 'none';
+            
+            // Pausar y limpiar cualquier video que esté reproduciéndose
             const media = document.querySelector('.modal-media');
             if (media && media.tagName === "VIDEO") {
                 media.pause();
+                media.currentTime = 0;
             }
         }
 
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
         // Contador de tiempo animado
         function updateCounters() {
-            const meetDate = new Date('2026-02-03:17:34Z');
+            const meetDate = new Date('2026-02-03T17:34:00Z');
             const now = new Date();
 
             // Contador desde que nos conocimos
@@ -1727,7 +1741,7 @@
             setInterval(updateCounters, 1000); // Actualizar cada segundo
         });
 
-        // Función para validar el nombre y revelar la primera sorpresa
+        // Función para validar el nombre y revelar la carta
         function checkName() {
             const input = document.getElementById('nameInput');
             const name = input.value.trim().toLowerCase();
@@ -1751,7 +1765,7 @@
 
             // Verificar si el nombre ingresado coincide con alguno válido
             if (validNames.includes(name)) {
-                // Nombre correcto - mostrar primera sorpresa
+                // Nombre correcto - mostrar carta
                 errorMsg.classList.remove('show');
                 questionBox.style.display = 'none';
                 revealBox1.classList.add('show');
@@ -1766,19 +1780,6 @@
             }
         }
 
-        // Función para mostrar las siguientes sorpresas
-        function showSurprise(number) {
-            const revealBox = document.getElementById('revealBox' + number);
-            revealBox.classList.add('show');
-
-            // Scroll suave hacia la sorpresa
-            setTimeout(() => {
-                revealBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-
-            // Crear más confetti de corazones
-            createHeartConfetti();
-        }
         // Permitir presionar Enter para enviar
         document.addEventListener('DOMContentLoaded', () => {
             const nameInput = document.getElementById('nameInput');
@@ -1791,7 +1792,7 @@
             }
         });
 
-        // Función para crear confetti de elefantes y corazones morados cuando se revela la carta
+        // Función para crear confetti de elefantes y corazones morados
         function createHeartConfetti() {
             const colors = ['#8b5cf6', '#a78bfa', '#c4b5fd', '#7c3aed'];
             const icons = ['💜', '🐘', '💜', '🐘', '✨'];
